@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { Produto } from "../../domain/entities/Produto";
 import { ProdutoRepository } from "../../domain/repositories/ProdutoRepository";
+import { UpdateProdutoDto } from "src/domain/entities/UpdateProdutoDto";
 
 @Injectable()
 export class ProdutoRepositoryImpl implements ProdutoRepository {
@@ -34,10 +35,10 @@ export class ProdutoRepositoryImpl implements ProdutoRepository {
         return produto;
     }
 
-    editarProduto(id: number, produto: Produto) {
+    editarProduto(id: number, produto: UpdateProdutoDto) {
         const produtoIndex = this.produtos.findIndex(p => p.id === id);
         if(produtoIndex >= 0) {
-            return this.produtos[produtoIndex] = produto;
+            return Object.assign(this.produtos[produtoIndex], produto);
         } else {
             throw new NotFoundException()
         }
