@@ -1,9 +1,7 @@
 import { CreateProdutoDto } from "src/domain/entities/CreateProdutoDto";
 import { Produto } from "../domain/entities/Produto";
 import { ProdutoRepository } from "../domain/repositories/ProdutoRepository";
-import { Injectable } from "@nestjs/common";
 
-@Injectable()
 export class AdicionarProduto {
 	constructor(private produtoRepository: ProdutoRepository) {}
 

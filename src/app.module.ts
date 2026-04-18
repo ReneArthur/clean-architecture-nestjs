@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ProdutosModule } from './api/produtos/ProdutosModule';
+import { ProdutosModule } from './presentation/produtos/ProdutosModule';
 
 @Module({
   imports: [ProdutosModule],

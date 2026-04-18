@@ -1,7 +1,5 @@
-import { Injectable } from "@nestjs/common";
 import { ProdutoRepository } from "../domain/repositories/ProdutoRepository";
 
-@Injectable()
 export class ExcluirProduto {
 	constructor(private produtoRepository: ProdutoRepository) {}
 
